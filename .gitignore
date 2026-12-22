@@ -20,3 +20,7 @@ validation/results_run_console.txt
 # local hand-off notes between work sessions
 .handoff/
 
+
+# solved Workbench buckling projects (180-490 MB): rebuild with validation/ansys_composite/build_workbench_buckling.py
+ansys/buckling_al/
+ansys/buckling_cfrp/
