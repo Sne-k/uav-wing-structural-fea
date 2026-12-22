@@ -1,0 +1,12 @@
+nodes 26944 elements 28116
+named selections: ROOT(External Model), RIB1(External Model), RIB3(External Model), RIB10(External Model), RIB2(External Model), RIB11(External Model), RIB4(External Model), RIB5(External Model), RIB6(External Model), RIB7(External Model), RIB8(External Model), RIB9(External Model), RIBS(External Model), SKIN_L(External Model), SKIN_U(External Model), WEB1(External Model), WEB2(External Model)
+['ProgramControlled', 'Yes', 'No']
+static state Done
+static max deformation 0.012419373692462642 [m]
+buckling state Done
+mode 1 LoadMultiplier = 1.32062457932
+mode 1 ReportedFrequency = 1.3206245793156606 [Hz]
+mode 2 LoadMultiplier = 1.36750517897
+mode 2 ReportedFrequency = 1.3675051789702719 [Hz]
+mode 3 LoadMultiplier = 1.52889533508
+mode 3 ReportedFrequency = 1.5288953350820444 [Hz]

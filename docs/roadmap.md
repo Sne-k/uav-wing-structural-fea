@@ -23,10 +23,11 @@ most valuable first.
      springs off.
    * Target values to reproduce: `validation/results/summary.json` (Part A:
      2.70 mm, 22.5 Hz).
-2. **Composite layup in Ansys ACP** (T300/5208, the Part D layups) with ply-wise
-   Tsai-Wu or Hashin, checked against Part D.
-3. **Eigenvalue buckling** in Workbench (Static → Eigenvalue Buckling), checked
-   against Part C.
+2. **Composite layup in Ansys ACP**: done, see
+   [validation/ansys_composite](../validation/ansys_composite/README.md).
+3. **Eigenvalue buckling** in Workbench: done, same place. Still open: a nonlinear
+   buckling run with an initial imperfection. Thin curved panels are sensitive to
+   imperfections, and 1.28 is a modest margin on a linear estimate.
 
 ## Engineering scope
 
