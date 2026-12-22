@@ -107,10 +107,10 @@ def deck(design, factor, load=1.0):
           "*get,ms,elem,0,mtot,x", f"*get,u1,node,{le},u,z", f"*get,u2,node,{te},u,z", "tw=(u1+u2)/2",
           "nsel,s,loc,y,-1e-6,1e-6", "fsum", "*get,rz,fsum,0,item,fz", "allsel", "fi=0", "ff=0"]
     if design == "cfrp":
-        s += ["fctyp,dele,all", "fctyp,add,twsi", "layer,fcmax", "*do,it,1,4",      # one part at a time: no averaging across joints
-              "esel,s,type,,it", "nsle", "nsort,fail,twsi", "*get,fit,sort,0,max", "*if,fit,gt,fi,then", "fi=fit",
+        s += ["fctyp,dele,all", "fctyp,add,twsr", "layer,fcmax", "*do,it,1,4",      # one part at a time: no averaging across joints
+              "esel,s,type,,it", "nsle", "nsort,fail,twsr", "*get,fit,sort,0,max", "*if,fit,gt,fi,then", "fi=fit",
               "*endif", "nsel,r,loc,y,0.05,2",     # again, away from the clamped corner
-              "nsort,fail,twsi", "*get,fit,sort,0,max", "*if,fit,gt,ff,then", "ff=fit", "*endif", "allsel", "*enddo"]
+              "nsort,fail,twsr", "*get,fit,sort,0,max", "*if,fit,gt,ff,then", "ff=fit", "*endif", "allsel", "*enddo"]
     s += ["finish", "/solu", "antype,buckle", "bucopt,lanb,3,0,200,range", "mxpand,3", "solve", "finish", "/post1",
           "*dim,la,array,3", "*do,i,1,3", "set,1,i", "*get,la(i),active,0,set,freq", "*enddo", "set,1,1",
           "nsort,u,sum", "*get,nm,sort,0,imax", "px=nx(nm)", "py=ny(nm)", "pz=nz(nm)", "finish",

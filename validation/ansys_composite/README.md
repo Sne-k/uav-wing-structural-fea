@@ -26,26 +26,33 @@ First buckling factor, as a multiple of ultimate load:
 | × 3 | 26 944 | **0.85** | 1.321 | **1.91** | 1.968 |
 | × 4 | 48 411 | – | 1.293 | – | **1.942** |
 | × 5 | 76 126 | – | **1.280** | – | – |
+| Extrapolated (h²) | – | – | ≈ 1.26 | – | ≈ 1.91 |
+
+The 0.4 and 0.6 mm skins were run at mesh × 3 only, so their values are still slightly high.
 
 Tip deflection changes by less than 0.4 % over the same range: a mesh that is good enough
 for deflection is not good enough for buckling. Doubling the load halves the factor
 (1.401 → 0.700), as it must. The mode is a local bulge of the upper skin between the spars,
 near the root.
 
+The solver's reaction reads 145.2–146.8 N instead of 147.15 N, because it leaves out the small
+part of the load applied directly to the clamped root nodes.
+
 ## ACP layup
 
 Skin [45/-45/0]s, webs [45/-45]s, ribs [0/90]s, 0.125 mm plies. 0° is spanwise for skins and
 webs, chordwise for ribs. Mesh × 3:
 
-| | Mass | Tip (ultimate) | f1 / torsion | Tsai-Wu ratio, y > 50 mm | Buckling |
+| | Mass | Tip (ultimate) | f1 / torsion | Tsai-Wu strength ratio | Buckling |
 |---|---|---|---|---|---|
-| Laminate typed directly into MAPDL | 0.739 kg | 8.09 mm | 29.7 / 296 Hz | 25.1 | 1.968 |
-| **ACP**, plies centred on the surface (`mid`) | 0.739 kg | 8.09 mm | 29.7 / 296 Hz | 25.0 | 1.969 |
-| **ACP**, plies laid inward from the mould (`mould`) | 0.739 kg | 8.63 mm | 28.8 / 281 Hz | 24.0 | 1.900 |
+| Laminate typed directly into MAPDL | 0.739 kg | 8.09 mm | 29.7 / 296 Hz | 12.4 | 1.968 |
+| **ACP**, plies centred on the surface (`mid`) | 0.739 kg | 8.09 mm | 29.7 / 296 Hz | 12.4 | 1.969 |
+| **ACP**, plies laid inward from the mould (`mould`) | 0.739 kg | 8.63 mm | 28.8 / 281 Hz | 9.6 | 1.900 |
 
 `mould` is how a real wing is laid up. The box is slightly shallower, so it is slightly less
-stiff. At the clamped root corner itself the Tsai-Wu ratio keeps falling with mesh refinement
-(21 → 16.5), because that corner is a stress concentration; only the value away from it is meaningful.
+stiff and has a lower strength ratio. The Tsai-Wu strength ratio (Ansys item `TWSR`, the load
+multiplier at first ply failure) agrees with wingfe (12.45 against 12.50 at mesh × 2) and is
+steady under refinement: 12.2, 12.5, 12.4 and 12.2 for meshes × 1 to × 4.
 
 ACP projects: `ansys/acp/wing_acp_mid.acph5` and `wing_acp_mould.acph5` (open in ACP to see
 plies, fibre directions and thickness).

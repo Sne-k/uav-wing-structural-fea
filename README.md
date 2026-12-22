@@ -125,14 +125,14 @@ not to the software:
 * **Sizing with buckling.** Under the design load the original 8 mm skin has a
   reserve factor of about 90 on ultimate strength. A **0.5 mm aluminium skin**
   passes strength (reserve factor 10 on yield at limit load, 7.7 on ultimate
-  strength) and skin buckling (1.28 × ultimate, mesh-converged in Ansys) at **1.08 kg per semi-span
+  strength) and skin buckling (1.28 × ultimate on the finest Ansys mesh) at **1.08 kg per semi-span
   instead of 12.8 kg**.
   A 0.4 mm skin buckles below ultimate load, so **buckling, not strength, sizes
   the skin**.
 * **Real composite.** T300/5208 laminates with ply-level Tsai-Wu. A 0.75 mm
   [45/-45/0]s skin is **31 % lighter** than the sized aluminium wing, deflects
   34 % less, and has a 50 % higher first frequency (Tsai-Wu strength ratio
-  above 12, buckling 1.94 × ultimate).
+  12, buckling 1.94 × ultimate, both confirmed in Ansys).
 * **Ansys ACP layup and Workbench buckling.** The carbon layup is built in ACP and both
   wings are run through a linked Static → Eigenvalue Buckling project
   ([validation/ansys_composite](validation/ansys_composite/README.md)).

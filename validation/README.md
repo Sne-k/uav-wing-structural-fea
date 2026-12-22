@@ -125,14 +125,14 @@ buckling mode is a local bulge of the upper skin in the root bay.
 
 **The buckling factors in the Part C and D tables are for mesh × 2 and are too
 high.** Buckling converges much more slowly than deflection. Refining the mesh in Ansys
-([ansys_composite](ansys_composite/README.md)) gives these converged values:
+([ansys_composite](ansys_composite/README.md)) gives:
 
 | Design | Mesh × 2 (tables) | Refined |
 |---|---|---|
-| Al 0.4 mm | 0.91 | 0.85 (fails) |
-| **Al 0.5 mm** | 1.40 | **1.28** |
-| Al 0.6 mm | 2.03 | 1.91 |
-| CFRP [45/-45/0]s | 2.05 | **1.94** |
+| Al 0.4 mm | 0.91 | 0.85 (mesh × 3; fails) |
+| **Al 0.5 mm** | 1.40 | **1.28** (mesh × 5; extrapolates to ≈ 1.26) |
+| Al 0.6 mm | 2.03 | 1.91 (mesh × 3) |
+| CFRP [45/-45/0]s | 2.05 | **1.94** (mesh × 4; extrapolates to ≈ 1.91) |
 
 The conclusions do not change: 0.4 mm fails and 0.5 mm passes. The other rows
 were not refined.
@@ -158,9 +158,8 @@ Compared with the sized 0.5 mm aluminium wing, the 0.75 mm [45/-45/0]s wing is
 frequency. This is the real composite advantage. The project's isotropic
 "CFRP" (same E as aluminium) could not show it.
 
-The Tsai-Wu ratios above are single-point minima at the clamped root corner, where the
-value depends on the mesh. In Ansys, the [45/-45/0]s wing gives about 25 more than 50 mm
-from the root, so strength is not critical either way.
+Ansys confirms the Tsai-Wu strength ratio of the [45/-45/0]s wing: 12.45 at the same mesh,
+12.2 to 12.5 over four meshes. Laying the plies inward from the mould surface lowers it to 9.6.
 
 ### Part E: fatigue, 0.5 mm aluminium design ([E_fatigue.csv](results/E_fatigue.csv))
 
